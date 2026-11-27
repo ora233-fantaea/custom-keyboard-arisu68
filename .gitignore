@@ -1,0 +1,13 @@
+# Portable KiCad 10 installation (~4.58 GB)
+kicad/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# KiCad backups and transient reports
+*.bak
+*.kicad_pcb-bak
+*-backups/
+arisu68_sr-erc.rpt
+q8_ref.json

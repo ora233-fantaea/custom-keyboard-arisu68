@@ -1,0 +1,3 @@
+[submodule "hardware/lib/marbastlib"]
+	path = hardware/lib/marbastlib
+	url = https://github.com/ebastler/marbastlib.git
