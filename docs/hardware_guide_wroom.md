@@ -66,9 +66,9 @@ All verification ran cleanly in KiCad `10.0.8`:
 - **PCB DRC** ([`drc.json`](file:///e:/new%20keyboard/hardware/arisu68_sr_wroom/fab/drc.json), with `--schematic-parity --refill-zones --severity-all`): `0` violations, `0` unconnected items, `0` schematic parity issues.
 
 Ready-to-order manufacturing files in [`hardware/arisu68_sr_wroom/fab/`](file:///e:/new%20keyboard/hardware/arisu68_sr_wroom/fab):
-- **Gerbers + Excellon Drill Archive**: [`arisu68_sr_gerbers.zip`](file:///e:/new%20keyboard/hardware/arisu68_sr_wroom/fab/arisu68_sr_gerbers.zip) (`12` Gerber/Drill files, 2-layer board, `1.6 mm` thickness).
-- **BOM**: [`arisu68_sr_bom.csv`](file:///e:/new%20keyboard/hardware/arisu68_sr_wroom/fab/arisu68_sr_bom.csv) (`U1` = `ESP32-S3-WROOM-1-N16R8`, LCSC `C2913202`).
-- **Pick & Place (CPL)**: [`arisu68_sr_cpl.csv`](file:///e:/new%20keyboard/hardware/arisu68_sr_wroom/fab/arisu68_sr_cpl.csv) (`220` bottom-side rows).
+- **Gerbers + Excellon Drill Archive**: [`arisu68_sr_gerbers.zip`](file:///e:/new%20keyboard/hardware/arisu68_sr_wroom/fab/arisu68_sr_gerbers.zip) (`11` Gerber/Drill files, bottom-left `(0, 0)` drill/place origin, minimum drill **`0.300 mm`** via custom `ESP32-S3-WROOM-1_Thermal03` thermal vias, 2-layer board, `1.6 mm` thickness).
+- **BOM (JLCPCB Ready)**: [`arisu68_sr_bom.csv`](file:///e:/new%20keyboard/hardware/arisu68_sr_wroom/fab/arisu68_sr_bom.csv) (`23` grouped lines with `MPN` and `LCSC Part #`; `U1` = `ESP32-S3-WROOM-1-N16R8` / `C2913202`, `J2` marked `DNP`).
+- **Pick & Place (CPL, JLCPCB Format)**: [`arisu68_sr_cpl.csv`](file:///e:/new%20keyboard/hardware/arisu68_sr_wroom/fab/arisu68_sr_cpl.csv) (`220` `Bottom` rows, positive `Mid X / Mid Y` relative to bottom-left origin).
 - **Schematic PDF**: [`arisu68_sr_schematic.pdf`](file:///e:/new%20keyboard/hardware/arisu68_sr_wroom/fab/arisu68_sr_schematic.pdf)
 - **2160p High-Resolution 3D Previews** (rendered via `kicad-cli pcb render -w 3840 -h 2160 --quality high --zoom 1.62`, output `3808×2128` PNG):
   - Top view: [`render_top.png`](file:///e:/new%20keyboard/hardware/arisu68_sr_wroom/fab/render_top.png)
@@ -76,6 +76,8 @@ Ready-to-order manufacturing files in [`hardware/arisu68_sr_wroom/fab/`](file://
 - **2D Keycap Layout Preview**: [`arisu68_layout_preview_wroom.png`](file:///e:/new%20keyboard/docs/arisu68_layout_preview_wroom.png)
 
 ### JLCPCB Ordering Recommendations
-1. **Board**: 2 Layers, `1.6 mm` FR-4, ENIG or Lead-Free HASL.
-2. **100% Bottom-Side SMT (`B.Cu` only)**: Upload `arisu68_sr_gerbers.zip`, `arisu68_sr_bom.csv`, and `arisu68_sr_cpl.csv`. Confirm `U1` (`ESP32-S3-WROOM-1-N16R8` / `C2913202`) and `J1` (`TYPE-C-31-M-12`) in JLCPCB's 3D viewer. Leave `J2` (`UART_DBG`, optional 4-pin header) unpopulated if not needed for UART flashing (USB Type-C supports direct native USB-JTAG/CDC flashing).
-3. **Stabilizers**: PCB-mount (`SW20`, `SW29`, `SW37`, `SW52`, `SW60` = `2u / 2.25u / 2.75u` PCB screw-in/clip-in stabilizers).
+1. **Board**: 2 Layers, `1.6 mm` FR-4, ENIG or Lead-Free HASL. Minimum drill diameter is `0.300 mm` (no `<0.30 mm` special-drill surcharge). Includes **3× built-in bottom global Fiducials** (`FID1–FID3`, `1.0 mm` copper / `2.0 mm` mask opening).
+2. **100% Bottom-Side SMT (`B.Cu` only)**: Upload `arisu68_sr_gerbers.zip`, `arisu68_sr_bom.csv`, and `arisu68_sr_cpl.csv`. Leave `J2` (`UART_DBG`, optional 4-pin header) unpopulated (`DNP`) if not needed for UART flashing (USB Type-C supports direct native USB-JTAG/CDC flashing).
+3. **3D Preview Verification**: Before paying on JLCPCB, inspect the 3D/2D SMT preview to verify `Bottom`-layer rotations—especially **`68× SK6812MINI-E`** (pin 1 chamfer orientation), **`68× CPG151101S11`** hot-swap sockets, **`U1`** (`ESP32-S3-WROOM-1-N16R8`), `U2–U4`, `U11–U19`, and `J1` (`TYPE-C-31-M-12`)—against JLCPCB's library 0° reference.
+4. **Suggested Order Remarks**: `板内含 68 个 3.5×3.1 mm 内槽，用于反贴 SK6812 MINI-E LED；全底面（Bottom）单面 SMT 贴片；板内已内置 3 个底层全局 Fiducial（FID1–FID3）。`
+5. **Stabilizers**: PCB-mount (`SW20`, `SW29`, `SW37`, `SW52`, `SW60` = `2u / 2.25u / 2.75u` PCB screw-in/clip-in stabilizers).

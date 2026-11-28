@@ -20,7 +20,7 @@
 
 ## 2. Waveshare `ESP32-S3-DEV-KIT-N16R8-M` Carrier Pinout (`U1`)
 
-Verified directly against netlist [`arisu68_sr.net`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit_devkit_devkit/fab/arisu68_sr.net) (`44` total pins: `J1` pins `1–22` and `J3` pins `1–22` mapped as `23–44`):
+Verified directly against netlist [`arisu68_sr.net`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit/fab/arisu68_sr.net) (`44` total pins: `J1` pins `1–22` and `J3` pins `1–22` mapped as `23–44`):
 
 | Carrier Pin (`U1`) | DevKit Header Label | Schematic Net | Function |
 |---|---|---|---|
@@ -87,20 +87,23 @@ for (int ic = 0; ic < 9; ic++) {
 ## 4. Verification & Manufacturing Package
 
 All verification ran cleanly in KiCad `10.0.8`:
-- **Schematic ERC** ([`erc.json`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit_devkit_devkit/fab/erc.json)): `0` violations across all 3 schematic sheets.
-- **PCB DRC** ([`drc.json`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit_devkit_devkit/fab/drc.json), with `--schematic-parity --refill-zones --severity-all`): `0` violations, `0` unconnected items, `0` schematic parity issues.
+All verification ran cleanly in KiCad `10.0.8`:
+- **Schematic ERC** ([`erc.json`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit/fab/erc.json)): `0` violations across all 3 schematic sheets.
+- **PCB DRC** ([`drc.json`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit/fab/drc.json), with `--schematic-parity --refill-zones --severity-all`): `0` violations, `0` unconnected items, `0` schematic parity issues.
 
-Ready-to-order manufacturing files in [`hardware/arisu68_sr_devkit_devkit/fab/`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit_devkit_devkit/fab):
-- **Gerbers + Excellon Drill Archive**: [`arisu68_sr_gerbers.zip`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit_devkit_devkit/fab/arisu68_sr_gerbers.zip) (`12` Gerber/Drill files, 2-layer board, `1.6 mm` thickness).
-- **BOM**: [`arisu68_sr_bom.csv`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit_devkit_devkit/fab/arisu68_sr_bom.csv)
-- **Pick & Place (CPL)**: [`arisu68_sr_cpl.csv`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit_devkit_devkit/fab/arisu68_sr_cpl.csv) (`203` bottom-side rows).
-- **Schematic PDF**: [`arisu68_sr_schematic.pdf`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit_devkit_devkit/fab/arisu68_sr_schematic.pdf)
+Ready-to-order manufacturing files in [`hardware/arisu68_sr_devkit/fab/`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit/fab):
+- **Gerbers + Excellon Drill Archive**: [`arisu68_sr_gerbers.zip`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit/fab/arisu68_sr_gerbers.zip) (`11` Gerber/Drill files, bottom-left `(0, 0)` drill/place origin, minimum drill `0.300 mm`, 2-layer board, `1.6 mm` thickness).
+- **BOM (JLCPCB Ready)**: [`arisu68_sr_bom.csv`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit/fab/arisu68_sr_bom.csv) (`13` grouped lines with `MPN` and `LCSC Part #`; `U1` marked `DNP` for manual header/module soldering).
+- **Pick & Place (CPL, JLCPCB Format)**: [`arisu68_sr_cpl.csv`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit/fab/arisu68_sr_cpl.csv) (`203` `Bottom` rows, positive `Mid X / Mid Y` relative to bottom-left origin).
+- **Schematic PDF**: [`arisu68_sr_schematic.pdf`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit/fab/arisu68_sr_schematic.pdf)
 - **2160p High-Resolution 3D Previews** (rendered via `kicad-cli pcb render -w 3840 -h 2160 --quality high --zoom 1.62`, output `3808×2128` PNG):
-  - Top view: [`render_top.png`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit_devkit_devkit/fab/render_top.png)
-  - Bottom view: [`render_bottom.png`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit_devkit_devkit/fab/render_bottom.png)
+  - Top view: [`render_top.png`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit/fab/render_top.png)
+  - Bottom view: [`render_bottom.png`](file:///e:/new%20keyboard/hardware/arisu68_sr_devkit/fab/render_bottom.png)
 - **2D Keycap Layout Preview**: [`arisu68_layout_preview_devkit.png`](file:///e:/new%20keyboard/docs/arisu68_layout_preview_devkit.png)
 
 ### Assembly & Ordering Notes
-1. **Board**: 2 Layers, `1.6 mm` FR-4, ENIG or Lead-Free HASL.
-2. **SMT Assembly**: **Bottom side (`B.Cu`) only** assembly (upload `arisu68_sr_gerbers.zip`, `arisu68_sr_bom.csv`, and `arisu68_sr_cpl.csv`). Keep `U1` unpopulated during SMT if soldering standard `2×22P` `2.54 mm` female pin sockets or soldering the `ESP32-S3-DEV-KIT-N16R8-M` module by hand on `B.Cu`.
-3. **Stabilizers**: PCB-mount (`SW20`, `SW29`, `SW37`, `SW52`, `SW60` = `2u / 2.25u / 2.75u` PCB screw-in/clip-in stabilizers).
+1. **Board**: 2 Layers, `1.6 mm` FR-4, ENIG or Lead-Free HASL. Minimum drill diameter is `0.300 mm` (standard free JLCPCB drill tier). Includes **3× built-in bottom global Fiducials** (`FID1–FID3`, `1.0 mm` copper / `2.0 mm` mask opening).
+2. **SMT Assembly**: **Bottom side (`B.Cu`) only** (`202` SMD points excluding `U1`). Upload `arisu68_sr_gerbers.zip`, `arisu68_sr_bom.csv`, and `arisu68_sr_cpl.csv`. Keep `U1` unpopulated during SMT (`DNP`) for hand-soldering `2×22P` `2.54 mm` female pin sockets or the `ESP32-S3-DEV-KIT-N16R8-M` module on `B.Cu`.
+3. **3D Preview Verification**: Before paying on JLCPCB, inspect the 3D/2D SMT preview to verify `Bottom`-layer rotations—especially **`68× SK6812MINI-E`** (pin 1 chamfer orientation) and **`68× CPG151101S11`** hot-swap sockets—against JLCPCB's library 0° reference.
+4. **Suggested Order Remarks**: `板内含 68 个 3.5×3.1 mm 内槽，用于反贴 SK6812 MINI-E LED；全底面（Bottom）单面 SMT 贴片；板内已内置 3 个底层全局 Fiducial（FID1–FID3）。`
+5. **Stabilizers**: PCB-mount (`SW20`, `SW29`, `SW37`, `SW52`, `SW60` = `2u / 2.25u / 2.75u` PCB screw-in/clip-in stabilizers).

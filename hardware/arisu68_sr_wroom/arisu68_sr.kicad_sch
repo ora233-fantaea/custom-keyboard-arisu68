@@ -5814,7 +5814,7 @@
 			(at 219.9 64.52 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "RF_Module:ESP32-S3-WROOM-1"
+		(property "Footprint" "Arisu68_Custom:ESP32-S3-WROOM-1_Thermal03"
 			(at 215.9 96.52 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
