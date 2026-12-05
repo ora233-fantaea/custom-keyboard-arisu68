@@ -57,5 +57,5 @@
 
 ## 5. 后续配套开发（可选）
 
-- [ ] **定位板 / 外壳工程**：基于两版按键坐标导出 1.5 mm 定位板 DXF/STEP 文件。
+- [x] **定位板 / 外壳工程**：已基于两版按键与安装孔坐标生成完整 1.5 mm 定位板（`plate.dxf` / `plate.stl`）及 6° 人体工学上下壳（`case_bottom.stl` / `case_top.stl`），并通过零开放边流形校验，详见 [`mechanical/README.md`](../mechanical/README.md)。
 - [ ] **键盘固件**：开发基于 ESP-IDF / Arduino 的 `1000 Hz` USB HID + BLE 双模固件（`74HC165` SPI 扫描 + `SK6812 MINI-E` 灯效）。
